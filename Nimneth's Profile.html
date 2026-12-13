@@ -1,1 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Portfolio</title>
+  <style>
+    body { background:#0d1117; color:#39ff14; font-family:monospace; margin:0; padding:20px; }
+    nav a { color:#39ff14; margin-right:15px; text-decoration:none; }
+    nav a:hover { text-decoration:underline; }
+    section { padding:60px 0; }
+    .cursor { animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity:0; } }
+    .bar { background:#222; height:12px; border-radius:6px; }
+    .bar div { background:#39ff14; height:100%; width:70%; border-radius:6px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <span id="clock"></span>
+  </nav>
 
+  <section id="home">
+    <p>$ whoami</p>
+    <h1>YOUR NAME<span class="cursor">█</span></h1>
+  </section>
+
+  <section id="about">
+    <h2>> about_me</h2>
+    <p>මම ... , Sri Lanka</p>
+  </section>
+
+  <section id="skills">
+    <h2>> skill_tree</h2>
+    <p>HTML / CSS</p>
+    <div class="bar"><div></div></div>
+  </section>
+
+  <section id="contact">
+    <h2>> contact</h2>
+    <p>Online: <span id="online">-</span> | Members: <span id="members">-</span></p>
+  </section>
+
+  <script>
+    // Live clock
+    setInterval(() => {
+      document.getElementById('clock').textContent =
+        new Date().toLocaleTimeString('en-GB');
+    }, 1000);
+
+    // Discord live stats
+    fetch('https://discord.com/api/v9/invites/INVITE_CODE?with_counts=true')
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('online').textContent = d.approximate_presence_count;
+        document.getElementById('members').textContent = d.approximate_member_count;
+      });
+  </script>
+</body>
+</html>
